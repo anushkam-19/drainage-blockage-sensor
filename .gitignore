@@ -1,0 +1,23 @@
+# Reference materials
+/reference/
+/references/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+web/node_modules/
+web/dist/
+
+# Python environment and caches
+api/.venv/
+api/__pycache__/
+api/.pytest_cache/
+*.py[cod]
+
+# Local database and logs
+api/*.db
+api/*.db-journal
+*.log
