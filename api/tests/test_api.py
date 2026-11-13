@@ -90,6 +90,16 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(bad.status_code, 422)
         bad = self.post({"S1": 20, "S2": True, "S3": 20}, 0)
         self.assertEqual(bad.status_code, 422)
+        bad = self.client.post("/api/readings", json={
+            "timestamp": 1760000000,
+            "levels": {"S1": 20, "S2": 20, "S3": 20},
+        })
+        self.assertEqual(bad.status_code, 422)
+        bad = self.client.post("/api/readings", json={
+            "timestamp": "2026-01-01T00:00:00",
+            "levels": {"S1": 20, "S2": 20, "S3": 20},
+        })
+        self.assertEqual(bad.status_code, 422)
         good = self.post({"S1": 20, "S2": 20, "S3": 20}, 1)
         self.assertEqual(good.status_code, 201)
         self.assertEqual(self.post({"S1": 20, "S2": 20, "S3": 20}, 0).status_code, 409)

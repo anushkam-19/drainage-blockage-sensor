@@ -38,7 +38,7 @@ def create_app(db_path: str | Path | None = None, *, seed_demo: bool = True) -> 
         now = datetime.now(timezone.utc)
         levels, rain = SCENARIO_LEVELS["normal"]
         for seconds_ago in (10, 5, 0):
-            storage.add(ReadingIn(timestamp=now - timedelta(seconds=seconds_ago), levels=Levels(**levels), rain_detected=rain))
+            storage.add(ReadingIn(timestamp=(now - timedelta(seconds=seconds_ago)).isoformat(), levels=Levels(**levels), rain_detected=rain))
 
     @app.get("/api/status", response_model=StatusOut)
     def get_status() -> StatusOut:
@@ -71,7 +71,7 @@ def create_app(db_path: str | Path | None = None, *, seed_demo: bool = True) -> 
         result = None
         for index in range(3):
             result = storage.add(ReadingIn(
-                timestamp=start + timedelta(milliseconds=index),
+                timestamp=(start + timedelta(milliseconds=index)).isoformat(),
                 levels=Levels(**levels),
                 rain_detected=rain,
             ))

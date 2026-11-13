@@ -6,7 +6,7 @@ from datetime import datetime
 import math
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 
 
 SensorState = Literal["normal", "warning", "critical"]
@@ -36,7 +36,14 @@ class ReadingIn(BaseModel):
 
     timestamp: datetime
     levels: Levels
-    rain_detected: bool = False
+    rain_detected: StrictBool = False
+
+    @field_validator("timestamp", mode="before")
+    @classmethod
+    def must_be_iso_text(cls, value: object) -> object:
+        if not isinstance(value, str):
+            raise ValueError("Timestamp must be an ISO 8601 string with a timezone")
+        return value
 
     @field_validator("timestamp")
     @classmethod
