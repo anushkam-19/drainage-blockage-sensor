@@ -20,7 +20,7 @@ Only one person edits this shared table at a time. Put routine updates in your o
 - **Last updated:** 2026-11-13 16:40 +05:30
 - **Branch / latest code commit:** `feature/dashboard` / `8d49c77`
 - **Status:** Frontend implemented; live API integration pending.
-- **Currently working on:** Publishing the dashboard branch and handing off the API response contract.
+- **Currently working on:** Waiting for the API response examples and live integration point.
 - **Completed:** React/Vite dashboard with three sensor cards, status and suspected segment, history chart, alerts, five demo scenarios, live polling, offline/stale states, responsive styles, and setup/API notes.
 - **Next steps:** When `api/**` is ready, run both services, compare responses with `web/README.md`, test all five scenarios end to end, and visually check desktop and mobile layouts.
 - **Files changed:** `web/**` plus this Person 1 section of `progress.md`.
