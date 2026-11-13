@@ -41,20 +41,20 @@ Add dated entries below, newest first. Each entry should state what changed, wha
 
 ## Person 2 — API (`api/**`)
 
-**Last updated:** Not started  
-**Branch / latest commit:** `feature/api` / not created  
-**Status:** Not started  
-**Currently working on:** —  
-**Completed:** —  
-**Next steps:** Scaffold `api/`, document example responses, then implement ingestion and detection.  
-**Files changed:** —  
-**Commands run and results:** —  
-**Blockers / questions:** —  
-**Handoff instructions:** —
+- **Last updated:** 2026-11-13 18:37 +05:30
+- **Branch / latest code commit:** `feature/api` / `8146655`
+- **Status:** API implemented and tested; ready for merge and integrated dashboard check.
+- **Currently working on:** Merging API first, then dashboard, and checking the combined application.
+- **Completed:** FastAPI endpoints, strict three-sensor validation, three-reading blockage rules, rain/critical handling, SQLite reading and alert persistence, stale status, five demo scenarios, CORS, startup notes, and response examples.
+- **Next steps:** Merge `feature/api` into `main`, merge `feature/dashboard`, run both services from the merged tree, and check all scenarios through the integrated API/dashboard contract.
+- **Files changed:** `api/**`, `.gitignore`, and this Person 2 section of `progress.md`.
+- **Commands run and results:** Python 3.12.8 installed in workspace tools; dependencies installed in `api/.venv`; `python -m unittest discover -s tests -v` passed 11 tests; live API returned expected JSON and all five scenario states; dashboard dev server returned HTTP 200.
+- **Blockers / questions:** Browser access host remains unavailable, so rendered dashboard interaction could not be checked. Tests emit a nonblocking Starlette deprecation warning about `httpx`.
+- **Handoff instructions:** From `api/`, run `.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`. Default database is `api/drain.db` and survives restart. Match response field names in `api/README.md` and `web/README.md`. The local Python runtime is at `E:\drain blockage sensor\tools\python312` for this workspace; fresh clones need their own Python installation.
 
 ### Person 2 update history
 
 Add dated entries below, newest first. Each entry should state what changed, what was verified, and the next concrete action.
 
-- No updates yet.
+- 2026-11-13 18:37 +05:30 — Implemented and tested the API. All 11 tests passed; live scenario requests returned normal, warning, both suspected segments, and critical as expected. Next: merge and run the combined application.
 
