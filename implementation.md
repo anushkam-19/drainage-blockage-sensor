@@ -79,7 +79,7 @@ When time is tight, prioritize ingestion → detection → current dashboard →
 4. Merge `feature/api` into `main` first, then `feature/dashboard`; Person 1 performs the integrated UI check. Resolve contract mismatches in the owning code path. Never force-push `main`.
 5. If a merge touches shared files, stop and compare both versions. Preserve both progress sections. Run the smoke test after each merge.
 
-There is no initial commit yet in this repository. The planning files and `.gitignore` must be committed as the base before the two feature branches are created. The person who starts the Git workflow makes that base commit with a project-focused message, such as `Add project planning documents`.
+The planning files and `.gitignore` were committed as the base in `74e770f`. Create both feature branches from that commit or a later agreed `main` commit.
 
 ## Verification and definition of done
 

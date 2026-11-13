@@ -4,7 +4,7 @@ This file is the shared memory for the 24-hour software build. Update it after e
 
 **Start time:** Not recorded yet  
 **24-hour deadline:** Not recorded yet  
-**Current integration branch/commit:** `main` / no commit yet  
+**Current integration branch/commit:** `main` / `74e770f` (planning base; update after integration)
 **Frozen API contract:** See `implementation.md`; record any agreed changes below.
 
 ## Shared decisions and integration notes
