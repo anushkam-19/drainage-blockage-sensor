@@ -17,22 +17,22 @@ Only one person edits this shared table at a time. Put routine updates in your o
 
 ## Person 1 — dashboard (`web/**`)
 
-**Last updated:** Not started  
-**Branch / latest commit:** `feature/dashboard` / not created  
-**Status:** Not started  
-**Currently working on:** —  
-**Completed:** —  
-**Next steps:** Scaffold `web/`, build dashboard with contract-shaped mocks, then connect the API.  
-**Files changed:** —  
-**Commands run and results:** —  
-**Blockers / questions:** —  
-**Handoff instructions:** —
+- **Last updated:** 2026-11-13 16:40 +05:30
+- **Branch / latest code commit:** `feature/dashboard` / `8d49c77`
+- **Status:** Frontend implemented; live API integration pending.
+- **Currently working on:** Waiting for the API response examples and live integration point.
+- **Completed:** React/Vite dashboard with three sensor cards, status and suspected segment, history chart, alerts, five demo scenarios, live polling, offline/stale states, responsive styles, and setup/API notes.
+- **Next steps:** When `api/**` is ready, run both services, compare responses with `web/README.md`, test all five scenarios end to end, and visually check desktop and mobile layouts.
+- **Files changed:** `web/**` plus this Person 1 section of `progress.md`.
+- **Commands run and results:** `npm.cmd install` succeeded (0 audit findings); `npm.cmd run build` passed; Vite returned HTTP 200 at `http://localhost:5173/`.
+- **Blockers / questions:** Browser access host was unavailable, so rendered UI and click interactions could not be visually verified here. The API does not exist yet, so live integration remains untested.
+- **Handoff instructions:** Use `web/README.md` for startup and exact API response fields. Default mode calls `http://localhost:8000`; click **Open demo preview** or set `VITE_USE_MOCKS=true` to work without the API. Person 2 should keep responses aligned with the examples in `web/README.md` or coordinate a contract update before integration.
 
 ### Person 1 update history
 
 Add dated entries below, newest first. Each entry should state what changed, what was verified, and the next concrete action.
 
-- No updates yet.
+- 2026-11-13 16:40 +05:30 — Built and typechecked the frontend; local Vite server returned HTTP 200. Browser visual review and live API tests remain for integration. Next: compare API JSON with `web/README.md` and run the complete scenario checklist.
 
 
 
