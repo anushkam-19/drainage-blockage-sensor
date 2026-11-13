@@ -13,11 +13,13 @@ web/dist/
 
 # Python environment and caches
 api/.venv/
-api/__pycache__/
+__pycache__/
 api/.pytest_cache/
 *.py[cod]
 
 # Local database and logs
 api/*.db
 api/*.db-journal
+api/*.db-wal
+api/*.db-shm
 *.log
